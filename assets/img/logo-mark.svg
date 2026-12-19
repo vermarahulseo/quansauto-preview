@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 122" role="img" aria-label="Quan's Automotive car mark">
+  <path fill="#E3171F" d="M12 90 9 62 3 42l25 8C72 38 122 25 176 19c40-4 80-1 110 13 15 7 30 13 55 17 27 4 44 13 48 29l1 12h-36a27 27 0 0 0-54 0H106a27 27 0 0 0-54 0z"/>
+  <path fill="#fff" d="M116 49c32-12 84-21 134-21 15 0 26 5 33 12-46 2-112 6-167 9z"/>
+  <path fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" d="M104 52c7 14 52 21 150 24"/>
+  <path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" d="M150 84h120"/>
+  <path fill="#fff" d="M368 60c9 2 15 8 17 16h-8c-2-7-5-12-9-16z"/>
+  <path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" d="M16 58l12 2"/>
+  <g>
+    <circle cx="79" cy="92" r="23" fill="#24262B"/><circle cx="79" cy="92" r="15" fill="#fff"/><circle cx="79" cy="92" r="12" fill="none" stroke="#24262B" stroke-width="3" stroke-dasharray="3 3.3"/><circle cx="79" cy="92" r="4" fill="#24262B"/>
+    <circle cx="327" cy="92" r="23" fill="#24262B"/><circle cx="327" cy="92" r="15" fill="#fff"/><circle cx="327" cy="92" r="12" fill="none" stroke="#24262B" stroke-width="3" stroke-dasharray="3 3.3"/><circle cx="327" cy="92" r="4" fill="#24262B"/>
+  </g>
+</svg>
