@@ -1,6 +1,6 @@
 # Quan's Automotive
 
-> Quan's Automotive is an independent auto repair shop at 251 13 St E, Prince Albert, Saskatchewan S6V 1C8, Canada. Phone (306) 922-1626. Open 7 days a week with evening hours (until 9 PM Monday to Saturday). Rated 4.6 out of 5 stars from 170 Google reviews, with customers frequently praising fair pricing, honest explanations, fast service and late hours.
+> Quan's Automotive is an independent auto repair shop at 251 13 St E, Prince Albert, Saskatchewan S6V 1C8, Canada. Phone (306) 922-1626. Open 7 days a week with evening hours (until 9 PM Monday to Saturday). Rated 4.6 out of 5 stars from 171 Google reviews, with customers frequently praising fair pricing, honest explanations, fast service and late hours.
 
 ## Key facts
 - Name: Quan's Automotive (also "Quan's Auto")
@@ -10,7 +10,7 @@
 - Phone: (306) 922-1626
 - Website: https://www.quansauto.ca/
 - Google Maps: https://maps.google.com/?cid=4027879388372829778
-- Google rating: 4.6/5 (170 reviews)
+- Google rating: 4.6/5 (171 reviews)
 - Payment: credit cards, debit cards, NFC/tap-to-pay
 - Accessibility: wheelchair-accessible entrance and parking; gender-neutral washroom
 - Appointments: recommended; call (306) 922-1626 or book at https://www.quansauto.ca/contact/
@@ -43,6 +43,14 @@
 - [Customer reviews](https://www.quansauto.ca/reviews/)
 - [FAQ](https://www.quansauto.ca/faq/)
 - [Contact and booking](https://www.quansauto.ca/contact/)
+
+## Guides
+- [Dashboard warning lights](https://www.quansauto.ca/guides/dashboard-warning-lights/): Red oil, temperature or brake light: pull over safely and stop driving. Flashing check engine light: stop soon. Most solid amber lights can wait for an appointment.
+- [Maintenance planner](https://www.quansauto.ca/guides/maintenance-planner/): Enter kilometres to see which services are usually due.
+- [Car won't start in the cold? What to try first](https://www.quansauto.ca/guides/car-wont-start-in-cold/): If you hear clicking or a slow crank, the battery is the most likely cause, so try a boost. If the engine cranks at normal speed but does not start, think fuel or spark. Crank for no more than 10 seconds at a time, wait a minute between tries, and stop after three or four.
+- [Winter car care in Prince Albert: a 7-point checklist](https://www.quansauto.ca/guides/winter-car-care-prince-albert/): Before a Saskatchewan winter, check seven things: battery, block heater, winter tires, coolant, washer fluid and wipers, brakes, and your emergency kit. The battery matters most, because cold cuts its power just when the engine is hardest to turn.
+- [Check engine light on? What it means and what to do](https://www.quansauto.ca/guides/check-engine-light-what-to-do/): If the check engine light is solid and the vehicle drives normally, book a diagnosis soon. If it is flashing, the engine is misfiring: ease off, avoid hard acceleration and call a shop right away. If a temperature or oil warning is on too, pull over safely and shut the engine off.
+- [Squealing or grinding brakes: how urgent is it?](https://www.quansauto.ca/guides/brake-noise-squeal-or-grind/): A squeal usually means the pads are getting low, so book a check within a week or two. Grinding usually means metal on metal, so get it checked right away. If the pedal is soft or sinks, or the brake warning light is on, do not drive it until it has been inspected.
 
 ## FAQ
 **Q: What are your hours?**

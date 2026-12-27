@@ -1,4 +1,4 @@
-/* Quan's Automotive - review request tools (customer /review/ page + staff /review-kit/ page). No dependencies. */
+/* Quan's Automotive - review request tools (customer /quansauto-preview/review/ page + staff /quansauto-preview/review-kit/ page). No dependencies. */
 (function () {
   'use strict';
   var $ = function (s, c) { return (c || document).querySelector(s); };
@@ -155,15 +155,14 @@
   var staff = (params.get('by') || '').replace(/[^\w .'-]/g, '').slice(0, 30);
 
   /* =====================================================================
-     Customer page: /review/
+     Customer page: /quansauto-preview/review/
      ===================================================================== */
   var rv = $('[data-rv]');
   if (rv) {
-    var rating = 0;
     var steps = $$('[data-step]', rv), back = $('[data-rv-back]', rv);
     if (staff) {
       var g = $('[data-rv-greet]', rv);
-      if (g) g.textContent = staff + ' and the team would love to hear how your visit went. It takes 30 seconds.';
+      if (g) g.textContent = staff + ' and the team would like your honest feedback, good or bad. Choose either option, or do both.';
       $$('input[name="staff"]', rv).forEach(function (i) { i.value = staff; });
     }
     $$('[data-rv-google]', rv).forEach(function (a) { a.href = GOOGLE; a.target = '_blank'; a.rel = 'noopener'; });
@@ -176,59 +175,10 @@
       if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
       rv.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-    var starBtns = $$('[data-star]', rv);
-    function paint(n) { starBtns.forEach(function (b) { b.classList.toggle('is-on', +b.getAttribute('data-star') <= n); }); }
-    starBtns.forEach(function (b) {
-      b.addEventListener('mouseenter', function () { paint(+b.getAttribute('data-star')); });
-      b.addEventListener('mouseleave', function () { paint(rating); });
-      b.addEventListener('click', function () {
-        rating = +b.getAttribute('data-star');
-        starBtns.forEach(function (s) { s.setAttribute('aria-checked', String(s === b)); });
-        paint(rating);
-        $$('input[name="rating"]', rv).forEach(function (i) { i.value = rating; });
-        setTimeout(function () { show(rating >= 4 ? 'happy' : 'sad'); if (rating >= 4) buildDraft(); }, 250);
-      });
-    });
+    $$('[data-rv-open]', rv).forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-rv-open')); }); });
     back.addEventListener('click', function () { show('rate'); });
 
-    // Draft helper: customer picks what applies, we suggest a starting sentence they can edit.
-    var draft = $('[data-rv-draft]', rv), edited = false;
-    if (draft) draft.addEventListener('input', function () { edited = true; });
-    var LIKED = {
-      price: ['The price was fair and they were upfront about the cost.', 'Pricing was very fair for the work done.'],
-      fast: ['They got it done quickly.', 'Fast turnaround, which I really appreciated.'],
-      explain: ['They took the time to explain what was wrong and what my options were.', 'Everything was explained clearly before any work started.'],
-      friendly: ['The staff were friendly and easy to deal with.', 'Really friendly team.'],
-      honest: ['They were honest about what needed doing and what could wait.', 'Honest advice, no pressure.'],
-      hours: ['Their late hours made it easy to fit in around work.', 'Being open in the evening was a big help.'],
-      shuttle: ['The shuttle service was a big help.', 'They even helped with a ride while I waited.'],
-      quality: ['The vehicle is running great now.', 'Quality work, done right the first time.']
-    };
-    function chosen(group) { return $$('[data-group="' + group + '"] .chip[aria-pressed="true"]', rv).map(function (c) { return c.getAttribute('data-v'); }); }
-    function buildDraft() {
-      if (!draft || edited) return;
-      var svc = chosen('svc'), liked = chosen('liked'), out = [];
-      out.push(rating === 5 ? pick(['Great experience at ' + SHOP + '.', 'Really happy with ' + SHOP + '.', 'Highly recommend ' + SHOP + ' in Prince Albert.']) : pick(['Good experience at ' + SHOP + '.', 'Solid service at ' + SHOP + '.']));
-      if (svc.length) out.push('I came in for ' + svc.join(' and ').toLowerCase() + '.');
-      liked.forEach(function (k) { if (LIKED[k]) out.push(pick(LIKED[k])); });
-      if (staff) out.push('Thanks to ' + staff + ' for looking after me.');
-      out.push(pick(['Would recommend.', "I'll be back.", 'Will definitely use them again.']));
-      draft.value = out.join(' ');
-    }
-    $$('.rv__chips .chip', rv).forEach(function (c) {
-      c.addEventListener('click', function () {
-        var group = c.parentElement, multi = group.hasAttribute('data-multi');
-        if (!multi) $$('.chip', group).forEach(function (o) { if (o !== c) o.setAttribute('aria-pressed', 'false'); });
-        c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
-        edited = false; buildDraft();
-      });
-    });
-    var copyBtn = $('[data-rv-copy]', rv);
-    if (copyBtn) copyBtn.addEventListener('click', function () { copy(draft.value, copyBtn); });
-    var post = $('[data-rv-post]', rv);
-    if (post) post.addEventListener('click', function () { if (draft && draft.value.trim()) copy(draft.value); });
-
-    // Private feedback form (1-3 stars)
+    // Private message to the manager
     var form = $('[data-rv-form]', rv);
     if (form) form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -248,7 +198,7 @@
   }
 
   /* =====================================================================
-     Staff page: /review-kit/
+     Staff page: /quansauto-preview/review-kit/
      ===================================================================== */
   var kit = $('[data-kit]');
   if (kit) {

@@ -49,8 +49,36 @@
       return { day: o.weekday, m: (+o.hour % 24) * 60 + (+o.minute) };
     } catch (e) { var d = new Date(); return { day: DAYS[d.getDay()], m: d.getHours() * 60 + d.getMinutes() }; }
   }
+  var HOLIDAY_HOURS = window.QA_HOLIDAY_HOURS || {};
+  function skDate(add) {
+    var d = new Date(Date.now() - 6 * 36e5 + (add || 0) * 864e5);
+    return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), w: d.getUTCDay(), key: d.toISOString().slice(0, 10) };
+  }
+  function easter(y) {
+    var a = y % 19, b = Math.floor(y / 100), c = y % 100, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+    var l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - c % 4) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114;
+    return Date.UTC(y, Math.floor(n / 31) - 1, n % 31 + 1);
+  }
+  /* Saskatchewan public holidays. Hours can differ, so we ask people to call instead of guessing. */
+  function holiday(add) {
+    var t = skDate(add), nth = Math.ceil(t.d / 7), mon = t.w === 1;
+    if (t.m === 1 && t.d === 1) return 'New Year\u2019s Day';
+    if (t.m === 2 && mon && nth === 3) return 'Family Day';
+    if (new Date(easter(t.y) - 2 * 864e5).toISOString().slice(0, 10) === t.key) return 'Good Friday';
+    if (t.m === 5 && mon && t.d >= 18 && t.d <= 24) return 'Victoria Day';
+    if (t.m === 7 && t.d === 1) return 'Canada Day';
+    if (t.m === 8 && mon && nth === 1) return 'Saskatchewan Day';
+    if (t.m === 9 && mon && nth === 1) return 'Labour Day';
+    if (t.m === 10 && mon && nth === 2) return 'Thanksgiving';
+    if (t.m === 11 && t.d === 11) return 'Remembrance Day';
+    if (t.m === 12 && t.d === 25) return 'Christmas Day';
+    return '';
+  }
+  window.QA_HOLIDAY = holiday;
   function status() {
-    var n = nowSK(), today = H[n.day];
+    var n = nowSK(), today = H[n.day], hol = holiday(0), own = HOLIDAY_HOURS[skDate(0).key];
+    if (own !== undefined) { today = own; hol = ''; }
+    if (hol) return { day: n.day, open: false, head: hol + ' \u00b7 call for hours', short: hol + ' \u00b7 call for hours', sub: 'Holiday hours can differ. Please call before you drive over.' };
     var res = { day: n.day };
     if (today && n.m >= mins(today[0]) && n.m < mins(today[1])) {
       res.open = true;
@@ -67,6 +95,7 @@
     } else {
       for (var i = 1; i <= 7; i++) {
         var d = DAYS[(idx + i) % 7];
+        if (i === 1 && holiday(1) && HOLIDAY_HOURS[skDate(1).key] === undefined) { res.head = 'Closed \u00b7 call for ' + holiday(1) + ' hours'; break; }
         if (H[d]) { res.head = 'Closed · opens ' + fmt(H[d][0]) + ' ' + (i === 1 ? 'tomorrow' : d); break; }
       }
     }
@@ -74,6 +103,13 @@
     res.short = res.head;
     return res;
   }
+  (function () {
+    for (var i = 0; i <= 7; i++) {
+      var h = holiday(i); if (!h || HOLIDAY_HOURS[skDate(i).key] !== undefined) continue;
+      $$('main [data-hours]').forEach(function (t) { var p = document.createElement('p'); p.className = 'holiday'; p.textContent = h + ' is ' + (i === 0 ? 'today' : i === 1 ? 'tomorrow' : 'coming up') + '. Hours may differ, so please call first.'; t.insertAdjacentElement('afterend', p); });
+      break;
+    }
+  })();
   function paintStatus() {
     var s = status();
     $$('[data-status-dot]').forEach(function (el) { el.classList.toggle('is-open', s.open); el.classList.toggle('is-closed', !s.open); });
@@ -270,4 +306,139 @@
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     els.forEach(function (el) { io.observe(el); });
   } else { els.forEach(function (el) { el.classList.add('is-in'); }); }
+})();
+
+/* ---------- Quick booking bar, winter check and form prefill ---------- */
+(function () {
+  'use strict';
+  var set = function (k, v) { try { v ? sessionStorage.setItem(k, v) : sessionStorage.removeItem(k); } catch (e) {} };
+  var get = function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
+
+  var qb = document.querySelector('[data-quick]');
+  if (qb) qb.addEventListener('submit', function (e) {
+    e.preventDefault();
+    set('qa_service', qb.elements.service.value);
+    set('qa_vehicle', qb.elements.vehicle.value.trim());
+    set('qa_time', qb.elements.time.value);
+    location.href = '/quansauto-preview/contact/#book';
+  });
+
+  var wc = document.querySelector('[data-winter]');
+  if (wc) {
+    var boxes = [].slice.call(wc.querySelectorAll('input')), head = wc.querySelector('[data-winter-head]'), sub = wc.querySelector('[data-winter-sub]');
+    var missing = function () { return boxes.filter(function (b) { return !b.checked; }).map(function (b) { return b.value; }); };
+    var paint = function () {
+      var m = missing(), done = boxes.length - m.length;
+      head.textContent = done + ' of ' + boxes.length + ' ready';
+      sub.textContent = !done ? 'Tick everything that is already done.' : m.length ? 'Still to check: ' + m.join(', ') + '.' : 'You look set for winter. Keep an emergency kit in the vehicle.';
+    };
+    boxes.forEach(function (b) { b.addEventListener('change', paint); }); paint();
+    wc.querySelector('[data-winter-book]').addEventListener('click', function () {
+      var m = missing(); set('qa_message', m.length ? 'Winter check, please look at: ' + m.join(', ') + '.' : 'Winter check, please.');
+    });
+  }
+
+  var form = document.querySelector('[data-form]');
+  if (form) ['vehicle', 'time', 'message'].forEach(function (n) {
+    var v = get('qa_' + n), el = form.elements[n];
+    if (v && el && (n === 'time' || !el.value)) el.value = v;
+    set('qa_' + n, '');
+  });
+})();
+
+/* ---------- Problem finder, dashboard lights and maintenance planner ---------- */
+(function () {
+  'use strict';
+  var all = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
+
+  all('[data-finder]').forEach(function (box) {
+    var btns = all('[data-sym]', box);
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (o) { o.setAttribute('aria-pressed', String(o.getAttribute('data-sym') === b.getAttribute('data-sym'))); });
+      });
+    });
+    var first = box.querySelector('.hot[data-sym="brakes"]'); if (first) first.click();
+  });
+
+  all('[data-lights]').forEach(function (box) {
+    var f = all('[data-f]', box);
+    f.forEach(function (b) {
+      b.addEventListener('click', function () {
+        f.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+        var k = b.getAttribute('data-f');
+        all('[data-l]', box).forEach(function (li) { li.hidden = k !== 'all' && li.getAttribute('data-l') !== k; });
+      });
+    });
+  });
+
+  all('[data-planner]').forEach(function (box) {
+    var form = box.querySelector('form'), out = box.querySelector('[data-planner-out]'), plan = JSON.parse(box.querySelector('[data-plan]').textContent);
+    var n = function (v) { return v.toLocaleString('en-CA'); };
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var km = Math.round(+form.elements.km.value), col = +form.elements.use.value;
+      var rows = plan.map(function (p) {
+        var every = p[col], past = km % every, left = every - past;
+        if (km >= every && past <= every * 0.08) return { o: 0, name: p[0], c: 'now', t: 'Due about now' };
+        if (left <= every * 0.15) return { o: 1, name: p[0], c: 'soon', t: 'In about ' + n(left) + ' km' };
+        return { o: 2, name: p[0], c: 'ok', t: 'Next near ' + n(km + left) + ' km' };
+      }).sort(function (a, b) { return a.o - b.o; });
+      var due = rows.filter(function (r) { return r.o < 2; }).map(function (r) { return r.name.toLowerCase(); });
+      out.innerHTML = '';
+      var h = document.createElement('h2'); h.textContent = due.length ? due.length + (due.length === 1 ? ' item' : ' items') + ' to look at around ' + n(km) + ' km' : 'Nothing major due around ' + n(km) + ' km'; out.appendChild(h);
+      var ul = document.createElement('ul'); ul.className = 'mp__list';
+      rows.forEach(function (r) { var li = document.createElement('li'); li.className = 'is-' + r.c; var a = document.createElement('span'); a.textContent = r.name; var b = document.createElement('strong'); b.textContent = r.t; li.appendChild(a); li.appendChild(b); ul.appendChild(li); });
+      out.appendChild(ul);
+      var p = document.createElement('p'); p.className = 'note note--l'; p.textContent = 'This assumes earlier services were done on time. If you are not sure, we can check.'; out.appendChild(p);
+      var go = document.createElement('a'); go.className = 'btn btn--red'; go.href = '/quansauto-preview/contact/#book'; go.textContent = 'Book this service';
+      go.addEventListener('click', function () { try { sessionStorage.setItem('qa_service', 'Oil Changes & Maintenance'); sessionStorage.setItem('qa_message', 'Maintenance at ' + n(km) + ' km' + (due.length ? ': ' + due.join(', ') + '.' : '.')); } catch (x) {} });
+      out.appendChild(go);
+    });
+  });
+})();
+
+/* ---------- Links such as /quansauto-preview/contact/#book land on their section straight away ---------- */
+(function () {
+  'use strict';
+  function go() {
+    var el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!el || window.scrollY > 40) return;
+    var root = document.documentElement; root.style.scrollBehavior = 'auto'; el.scrollIntoView(); root.style.scrollBehavior = '';
+  }
+  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+})();
+
+/* ---------- FAQ search, phone check and "can you drive it" advice ---------- */
+(function () {
+  'use strict';
+  var all = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
+
+  all('[data-faqs]').forEach(function (box) {
+    var q = box.querySelector('input'), n = box.querySelector('[data-faq-n]'), none = box.querySelector('[data-faq-none]');
+    var secs = all('.faqs__sec', box), items = all('.faq__item', box);
+    q.addEventListener('input', function () {
+      var words = q.value.toLowerCase().split(/\s+/).filter(function (w) { return w.length > 1; }), hits = 0;
+      items.forEach(function (d) {
+        var text = d.textContent.toLowerCase(), ok = words.every(function (w) { return text.indexOf(w) > -1; });
+        d.hidden = !ok; if (ok) hits++; else d.open = false;
+      });
+      secs.forEach(function (s) { s.hidden = !all('.faq__item', s).some(function (d) { return !d.hidden; }); });
+      if (words.length && hits && hits <= 2) items.forEach(function (d) { if (!d.hidden) d.open = true; });
+      n.textContent = words.length ? (hits === 1 ? '1 answer' : hits + ' answers') : '';
+      none.hidden = hits > 0;
+    });
+    all('.faqs__nav a', box).forEach(function (a) { a.addEventListener('click', function () { if (q.value) { q.value = ''; q.dispatchEvent(new Event('input')); } }); });
+  });
+
+  all('form[name="booking"], form[name="feedback"]').forEach(function (f) {
+    var p = f.elements.phone;
+    function check() { var d = p.value.replace(/\D/g, ''); p.setCustomValidity(p.value && d.length < 10 ? 'Please enter a 10-digit phone number, such as 306 555 0100.' : ''); }
+    if (p) { p.addEventListener('input', check); p.addEventListener('change', check); }
+  });
+
+  all('[data-drive]').forEach(function (s) {
+    var tip = document.querySelector('[data-drive-tip]');
+    s.addEventListener('change', function () { tip.hidden = s.selectedIndex < 1 || s.value === 'Yes'; });
+  });
 })();
