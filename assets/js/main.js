@@ -442,3 +442,56 @@
     s.addEventListener('change', function () { tip.hidden = s.selectedIndex < 1 || s.value === 'Yes'; });
   });
 })();
+
+/* ---------- Services browser, x-ray truck, planner link and gentle reveals ---------- */
+(function () {
+  'use strict';
+  var all = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
+  var seen = function (el, margin, fn) {
+    if (!('IntersectionObserver' in window)) return fn(el);
+    var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); fn(el); } }, { rootMargin: margin });
+    io.observe(el);
+  };
+
+  all('[data-svx]').forEach(function (box) {
+    var links = all('.svx__list a', box), pics = all('.svx__pic>img', box), caps = all('.svx__cap p', box);
+    var wide = window.matchMedia('(min-width:961px)');
+    function load(i) { var p = pics[i], u = p.getAttribute('data-src'); if (u) { p.src = u; p.removeAttribute('data-src'); } }
+    function pick(i) {
+      if (!wide.matches) return;
+      load(i);
+      [links, pics, caps].forEach(function (set) { set.forEach(function (el, n) { el.classList.toggle('is-on', n === i); }); });
+    }
+    links.forEach(function (a, i) {
+      a.addEventListener('mouseenter', function () { pick(i); });
+      a.addEventListener('focus', function () { pick(i); });
+    });
+    seen(box, '200px', function () { if (wide.matches) pics.forEach(function (p, i) { load(i); }); });
+  });
+
+  all('[data-finder]').forEach(function (box) {
+    var stage = box.querySelector('.stage'), on = box.querySelector('[data-sym][aria-pressed="true"]');
+    if (on) stage.setAttribute('data-on', on.getAttribute('data-sym'));
+    box.addEventListener('click', function (e) { var b = e.target.closest('[data-sym]'); if (b) stage.setAttribute('data-on', b.getAttribute('data-sym')); });
+    seen(stage, '-25% 0px', function () { stage.classList.add('is-lit'); });
+  });
+
+  all('[data-winter]').forEach(function (box) {
+    var bar = box.querySelector('[data-winter-bar]'), b = all('input', box);
+    function paint() { bar.style.transform = 'scaleX(' + b.filter(function (x) { return x.checked; }).length / b.length + ')'; }
+    box.addEventListener('change', paint); paint();
+  });
+
+  var km = /[?&]km=(\d{1,6})\b/.exec(location.search), plan = document.querySelector('[data-planner] form');
+  if (km && plan) { plan.elements.km.value = +km[1]; plan.querySelector('button').click(); }
+
+  if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.add('is-in'); } });
+    }, { rootMargin: '0px 0px -7% 0px' });
+    all('main .sec__head, .svx, .how2__l, .how2__p, .winter__c, .revs__s, .revs__l>*, .dash, .plan, .glist, .mapcard, .faq2>*, .cta-band__in, .cards>li, .content-grid>*, .contact-grid>*, .why-grid>*, .svc-list>li').forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
+      el.classList.add('rise'); io.observe(el);
+    });
+  }
+})();
