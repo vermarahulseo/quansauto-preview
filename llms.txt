@@ -1,6 +1,6 @@
 # Quan's Automotive
 
-> Quan's Automotive is an independent auto repair shop at 251 13 St E, Prince Albert, Saskatchewan S6V 1C8, Canada. Phone (306) 922-1626. Open 7 days a week with evening hours (until 9 PM Monday to Saturday). Rated 4.6 out of 5 stars from 171 Google reviews, with customers frequently praising fair pricing, honest explanations, fast service and late hours.
+> Quan's Automotive is an independent auto repair shop at 251 13 St E, Prince Albert, Saskatchewan S6V 1C8, Canada. Phone (306) 922-1626. Open 7 days a week with evening hours (until 9 PM Monday to Saturday). Rated 4.5 out of 5 stars from 172 Google reviews, with customers frequently praising fair pricing, honest explanations, fast service and late hours.
 
 ## Key facts
 - Name: Quan's Automotive (also "Quan's Auto")
@@ -10,7 +10,7 @@
 - Phone: (306) 922-1626
 - Website: https://www.quansauto.ca/
 - Google Maps: https://maps.google.com/?cid=4027879388372829778
-- Google rating: 4.6/5 (171 reviews)
+- Google rating: 4.5/5 (172 reviews)
 - Payment: credit cards, debit cards, NFC/tap-to-pay
 - Accessibility: wheelchair-accessible entrance and parking; gender-neutral washroom
 - Appointments: recommended; call (306) 922-1626 or book at https://www.quansauto.ca/contact/
@@ -28,15 +28,16 @@
 ## Services
 - [Check Engine Light & Diagnostics](https://www.quansauto.ca/services/engine-diagnostics/): Warning light on? We scan, test and pinpoint the real cause before anything gets replaced.
 - [Brake Repair](https://www.quansauto.ca/services/brakes/): Pads, rotors, calipers and brake fluid. Quiet, confident stopping with honest recommendations.
-- [Tire Repair, Swaps & Balancing](https://www.quansauto.ca/services/tires/): Flat repairs, seasonal tire changes, mounting and balancing - often while you wait.
+- [Tire Repair, Swaps & Balancing](https://www.quansauto.ca/services/tires/): Flat repairs, seasonal tire changes, mounting and balancing.
 - [Oil Changes & Maintenance](https://www.quansauto.ca/services/oil-change-maintenance/): Oil and filter changes, fluids and factory-schedule maintenance to keep things running long.
 - [Suspension & Steering](https://www.quansauto.ca/services/suspension-steering/): Clunks, pulls, bouncing or loose steering? Shocks, struts, ball joints, tie rods and more.
 - [Fuel Pump & Fuel System](https://www.quansauto.ca/services/fuel-system/): Hard starts, sputtering or stalling? Fuel pump, filter, injector and pressure diagnostics.
-- [Detailed & Pre-Purchase Inspections](https://www.quansauto.ca/services/vehicle-inspections/): Buying used or heading on a road trip? A thorough, honest inspection with a written summary.
+- [Detailed & Pre-Purchase Inspections](https://www.quansauto.ca/services/vehicle-inspections/): Buying used or heading on a road trip? A thorough, honest inspection.
 - [Battery, Starting & Electrical](https://www.quansauto.ca/services/battery-electrical/): Slow cranks, dead batteries and electrical gremlins - tested properly before -30 hits.
 - [Heating, A/C & Cooling System](https://www.quansauto.ca/services/heating-cooling/): No heat, weak A/C or overheating? Heater cores, thermostats, radiators and A/C diagnostics.
 
 ## Pages
+- [Open late and Sundays](https://www.quansauto.ca/open-late/): full weekly hours, and why to call first in the evening or on Sunday
 - [Home](https://www.quansauto.ca/)
 - [All services](https://www.quansauto.ca/services/)
 - [About](https://www.quansauto.ca/about/)
@@ -50,7 +51,10 @@
 - [Car won't start in the cold? What to try first](https://www.quansauto.ca/guides/car-wont-start-in-cold/): If you hear clicking or a slow crank, the battery is the most likely cause, so try a boost. If the engine cranks at normal speed but does not start, think fuel or spark. Crank for no more than 10 seconds at a time, wait a minute between tries, and stop after three or four.
 - [Winter car care in Prince Albert: a 7-point checklist](https://www.quansauto.ca/guides/winter-car-care-prince-albert/): Before a Saskatchewan winter, check seven things: battery, block heater, winter tires, coolant, washer fluid and wipers, brakes, and your emergency kit. The battery matters most, because cold cuts its power just when the engine is hardest to turn.
 - [Check engine light on? What it means and what to do](https://www.quansauto.ca/guides/check-engine-light-what-to-do/): If the check engine light is solid and the vehicle drives normally, book a diagnosis soon. If it is flashing, the engine is misfiring: ease off, avoid hard acceleration and call a shop right away. If a temperature or oil warning is on too, pull over safely and shut the engine off.
-- [Squealing or grinding brakes: how urgent is it?](https://www.quansauto.ca/guides/brake-noise-squeal-or-grind/): A squeal usually means the pads are getting low, so book a check within a week or two. Grinding usually means metal on metal, so get it checked right away. If the pedal is soft or sinks, or the brake warning light is on, do not drive it until it has been inspected.
+- [Squealing or grinding brakes: how urgent is it?](https://www.quansauto.ca/guides/brake-noise-squeal-or-grind/): A squeal usually means the pads are getting low, so book a check within a week or two. Grinding usually means metal on metal, so do not keep driving on it. Call us first. If the pedal is soft or sinks, or the brake warning light is on, do not drive it until it has been inspected.
+- [Car overheating? What to do right now](https://www.quansauto.ca/guides/car-overheating/): Pull over as soon as it is safe and shut off the engine. Keep the hood closed until the steam stops and the engine cools. Never open a hot radiator cap or coolant tank, because pressurized steam can burn you badly.
+- [Car shakes when braking or at speed? How to tell why](https://www.quansauto.ca/guides/car-shakes-when-braking/): Shaking only when braking usually points to uneven brake rotors, a sticking caliper, or seized slide pins. Shaking at a steady speed points more often to wheel balance, packed snow in a rim, a bent wheel, or a tire fault. Shaking under acceleration suggests a worn CV axle or mount.
+- [Car heater blowing cold air? The usual causes](https://www.quansauto.ca/guides/heater-blowing-cold-air/): If you cannot keep the windshield clear, do not drive. If the temperature gauge climbs toward hot, pull over safely and shut off the engine. Cold air usually points to low coolant, a thermostat stuck open, trapped air, a plugged heater core, or a blend door fault. If no air leaves the vents, suspect the blower fan or resistor.
 
 ## FAQ
 **Q: What are your hours?**
